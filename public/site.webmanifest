@@ -1,0 +1,10 @@
+{
+  "name": "Stockd",
+  "short_name": "Stockd",
+  "description": "Trusted marketplace for digital goods. Free buyer protection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#10b981",
+  "icons": []
+}

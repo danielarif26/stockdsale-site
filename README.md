@@ -1,0 +1,107 @@
+# Stockd — stockdsale.com (v0.2)
+
+Dynamic Next.js marketplace. Auth, roles, dashboards, product approval workflow, persistent forms, email backend.
+
+> **Read `AUDIT.md` first.** It's an honest picture of what's complete vs. what is still TODO before you can call this a working marketplace.
+> **Read `CHANGES.md`** for the changed-files report from v0.1 → v0.2.
+
+## Stack
+
+- Next.js 14 (App Router, server components, server actions)
+- TypeScript strict
+- Tailwind 3
+- Postgres (Neon) + Drizzle ORM
+- BetterAuth (email/pw + Google OAuth + sessions in DB)
+- Resend for email
+- **Binance Pay (V2 merchant API) — primary checkout**
+- PayPal (optional, off by default)
+- Zod for validation
+- Lucide icons
+
+## Run locally
+
+```bash
+npm install --legacy-peer-deps
+cp .env.example .env.local                # fill in real values
+psql "$DATABASE_URL" -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS citext;"
+npm run db:push                           # sync Drizzle schema
+npm run dev
+# open http://localhost:3000
+```
+
+The app boots without a DB (SEO pages still render), but auth + dashboards + form submissions need a real `DATABASE_URL`.
+
+## Required env
+
+Minimum to function end-to-end:
+
+| Var | Why |
+|---|---|
+| `DATABASE_URL` | Postgres on Neon |
+| `BETTER_AUTH_SECRET` | Sign sessions (`openssl rand -base64 32`) |
+| `BETTER_AUTH_URL` | Public origin (`https://stockdsale.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Same origin, for SEO meta |
+| `RESEND_API_KEY` | Transactional email |
+| `EMAIL_FROM` | Verified Resend sender |
+| `ADMIN_EMAILS` | Comma-separated admin notifications |
+
+Required for paid checkout (Binance Pay is the default):
+
+| Var | Why |
+|---|---|
+| `BINANCE_PAY_API_KEY` | Merchant API key from Binance Pay merchant dashboard |
+| `BINANCE_PAY_API_SECRET` | Merchant API secret (used to sign requests + verify webhooks) |
+
+Optional:
+
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` for Google sign-in
+- `PAYPAL_CLIENT_ID` / `PAYPAL_SECRET` to turn on PayPal (requires implementing the webhook handler — currently a stub)
+- `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` reserved for future
+
+## Project layout
+
+```
+app/
+  (public SEO surfaces)            page.tsx, browse/, c/[slug]/, p/[slug]/
+  (legal/static)                   about/, terms/, privacy/, refund-policy/, dmca/, contact/, sell/, waitlist/
+  api/auth/[...all]/route.ts       BetterAuth handler
+  sign-in/, sign-up/               auth pages
+  dashboard/                       buyer / seller / admin (gated by middleware)
+components/                        UI primitives + shared parts
+db/
+  schema.ts                        Drizzle schema (one file, ~20 tables)
+  client.ts                        DB singleton
+lib/
+  site.ts                          brand strings
+  utils.ts                         formatters
+  slug.ts                          slug + shortId helpers
+  auth.ts                          BetterAuth server config
+  auth-client.ts                   client SDK
+  session.ts                       requireUser / requireRole helpers
+  email.ts                         Resend wrapper + notifyAdmins
+  products-source.ts               DB-first / sample-fallback product reads
+  actions/
+    forms.ts                       waitlist + contact + seller-application
+    products.ts                    submit / approve / reject
+    seller-onboard.ts              becomeSeller
+data/                              seed products + categories (used as fallback + for browse v1)
+middleware.ts                      protects /dashboard/*
+```
+
+## Become an admin
+
+After signing up, run on Neon:
+
+```sql
+UPDATE users SET role='admin' WHERE email='you@email.com';
+```
+
+Reload `/dashboard/` and admin links appear.
+
+## Deploy
+
+Read `DEPLOY.md` — Vercel + Neon recommended.
+
+## What's intentionally NOT included
+
+Read `AUDIT.md` section 5. Highlights: no payments, no file upload, no KYC, no real disputes UI, no checkout. Schema and routes are scaffolded for these — wire them up before public launch.

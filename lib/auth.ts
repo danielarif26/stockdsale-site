@@ -52,9 +52,12 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
-      handle: { type: "string", required: false, input: false },
-      role: { type: "string", required: false, input: false },
-      isBanned: { type: "boolean", required: false, input: false },
+      handle: { type: "string", required: false, input: false, defaultValue: null },
+      role: { type: "string", required: false, input: false, defaultValue: "buyer" },
+      isBanned: { type: "boolean", required: false, input: false, defaultValue: false },
+      country: { type: "string", required: false, input: false, defaultValue: null },
+      locale: { type: "string", required: false, input: false, defaultValue: "en" },
+      loyaltyPoints: { type: "number", required: false, input: false, defaultValue: 0 },
     },
   },
 });

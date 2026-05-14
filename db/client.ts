@@ -21,7 +21,9 @@ function makeClient() {
       },
     });
   }
-  return postgres(url, {
+  // Strip channel_binding param — not supported by the postgres driver
+  const cleanUrl = url.replace(/[?&]channel_binding=[^&]*/g, "").replace(/\?$/, "");
+  return postgres(cleanUrl, {
     max: 10,
     idle_timeout: 20,
     connect_timeout: 10,

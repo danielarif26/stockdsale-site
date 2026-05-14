@@ -19,9 +19,18 @@ const google =
       }
     : undefined;
 
+// Accept the canonical domain + any Vercel preview URL for this project
+const trustedOrigins = [
+  baseURL,
+  "https://stockdsale.com",
+  "https://www.stockdsale.com",
+  /^https:\/\/stockdsale-site-[a-z0-9]+-sjaman-9056s-projects\.vercel\.app$/,
+];
+
 export const auth = betterAuth({
   baseURL,
   secret,
+  trustedOrigins,
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {

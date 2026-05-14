@@ -1,8 +1,6 @@
 import { auth } from "@/lib/auth";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-// BetterAuth's router doesn't match paths with trailing slashes.
-// trailingSlash:true in next.config adds a slash; strip it before handing off.
 function stripTrailingSlash(req: NextRequest): NextRequest {
   const url = new URL(req.url);
   if (url.pathname !== "/" && url.pathname.endsWith("/")) {
@@ -13,7 +11,17 @@ function stripTrailingSlash(req: NextRequest): NextRequest {
 }
 
 async function handler(req: NextRequest) {
-  return auth.handler(stripTrailingSlash(req));
+  try {
+    const res = await auth.handler(stripTrailingSlash(req));
+    if (res.status >= 400) {
+      const body = await res.clone().text();
+      console.error("[auth] status", res.status, "body:", body);
+    }
+    return res;
+  } catch (err) {
+    console.error("[auth] unhandled error:", err);
+    return NextResponse.json({ error: String(err) }, { status: 500 });
+  }
 }
 
 export { handler as GET, handler as POST };

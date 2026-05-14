@@ -37,7 +37,7 @@ export const users = pgTable("users", {
   emailVerified: boolean("email_verified").notNull().default(false),
   name: text("name").notNull(),
   image: text("image"),
-  handle: citext("handle").notNull().unique(),
+  handle: citext("handle").unique(),
   country: text("country"),
   locale: text("locale").default("en"),
   role: text("role").notNull().default("buyer"), // buyer | seller | admin | support

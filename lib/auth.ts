@@ -30,6 +30,11 @@ export const auth = betterAuth({
   baseURL,
   secret,
   trustedOrigins,
+  advanced: {
+    database: {
+      generateId: () => crypto.randomUUID(),
+    },
+  },
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {

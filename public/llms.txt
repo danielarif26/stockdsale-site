@@ -1,0 +1,62 @@
+# Stockd (stockdsale.com)
+
+Stockd is an independent online marketplace for DIGITAL goods. Products are
+delivered as instant downloads or digital access — nothing is shipped
+physically. Independent creators ("sellers") list products; buyers purchase
+with crypto (Binance Pay) or PayPal. Orders are covered by free buyer
+protection: funds are held in escrow until the buyer confirms delivery, with a
+14-day refund window for verified problems.
+
+## What is sold
+
+Digital products only. Categories:
+
+- AI Prompts & Agents — /c/ai-prompts/
+- Notion Templates — /c/notion-templates/
+- Design Kits & Figma — /c/design-kits/
+- Code Packs & Snippets — /c/code-packs/
+- Courses & Ebooks — /c/courses/
+- Automations & Workflows — /c/automations/
+- SaaS Lifetime Deals — /c/saas-deals/
+- Digital Services — /c/services/
+
+## Pricing & delivery
+
+- Prices shown in USD on each product page.
+- One-time purchase per product (no subscription billing by the platform).
+- Delivery: instant digital download / access after payment clears.
+- Payment: crypto via Binance Pay, or PayPal.
+
+## Buyer protection & refunds
+
+- Escrow: funds released to the seller after the buyer confirms delivery.
+- 14-day refund window for a verified problem. See /refund-policy/.
+
+## Main public pages
+
+- /                  — Homepage
+- /browse/           — All products
+- /c/[category]/     — Category pages (see list above)
+- /p/[product]/      — Product pages
+- /sell/             — Information for sellers
+- /about/            — About Stockd
+- /contact/          — Contact / support
+- /refund-policy/    — Refund & buyer protection
+- /terms/            — Terms of Service
+- /privacy/          — Privacy Policy
+- /dmca/             — DMCA / IP policy
+
+## Not indexed / not public
+
+Cart, checkout, customer accounts, order pages, seller and admin dashboards,
+sign-in/sign-up, and API endpoints are excluded from search.
+
+## Accuracy note
+
+Stockd does not display review counts, ratings, or discounts unless they are
+backed by real data. No fabricated scarcity, ratings, or purchase counts.
+
+## Contact
+
+Support: support@stockdsale.com
+Site: https://stockdsale.com

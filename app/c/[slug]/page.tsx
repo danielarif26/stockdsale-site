@@ -58,18 +58,18 @@ export default function CategoryPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, itemList]) }}
       />
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
-        <div className="container-x py-12">
+      <section className="border-b border-zinc-200 bg-paper">
+        <div className="container-x py-12 sm:py-16">
           <nav aria-label="Breadcrumb" className="text-sm text-zinc-500">
             <Link href="/" className="hover:text-zinc-900">Home</Link> /{" "}
             <Link href="/browse/" className="hover:text-zinc-900">Browse</Link> /{" "}
             <span className="text-zinc-900">{c.name}</span>
           </nav>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
             <span aria-hidden className="mr-2">{c.emoji}</span>
             {c.name}
           </h1>
-          <p className="mt-2 max-w-2xl text-zinc-600">{c.description}</p>
+          <p className="mt-3 max-w-2xl text-zinc-600">{c.description}</p>
         </div>
       </section>
 
@@ -87,6 +87,45 @@ export default function CategoryPage({ params }: Props) {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="container-x pb-16">
+        <div className="grid gap-10 border-t border-zinc-200 pt-10 md:grid-cols-3">
+          <div className="md:col-span-2">
+            <h2 className="text-xl font-semibold tracking-tight">About {c.name} on Stockd</h2>
+            <p className="mt-3 leading-relaxed text-zinc-700">
+              {c.description} Every {c.name.toLowerCase()} listing on Stockd is a digital product:
+              you download it instantly once payment clears, with no physical shipping. Orders are
+              covered by free buyer protection — funds stay in escrow until you confirm delivery,
+              and there is a 14-day refund window for any verified problem.
+            </p>
+            <p className="mt-3 leading-relaxed text-zinc-700">
+              Browse the listings above, or read each product page for what&rsquo;s included,
+              compatibility, licence terms, and support details before you buy. Prices are shown in
+              USD and you can pay with crypto (Binance Pay) or PayPal.
+            </p>
+            <p className="mt-4 text-sm text-zinc-600">
+              New here? See <Link href="/about/" className="text-brand-dark hover:underline">how Stockd works</Link>,{" "}
+              the <Link href="/refund-policy/" className="text-brand-dark hover:underline">refund policy</Link>, or{" "}
+              <Link href="/sell/" className="text-brand-dark hover:underline">start selling</Link>.
+            </p>
+          </div>
+          <aside>
+            <h2 className="text-sm font-semibold text-zinc-900">Other categories</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {categories
+                .filter((x) => x.slug !== c.slug)
+                .map((x) => (
+                  <li key={x.slug}>
+                    <Link href={`/c/${x.slug}/`} className="text-zinc-700 hover:text-brand-dark hover:underline">
+                      <span aria-hidden className="mr-1.5">{x.emoji}</span>
+                      {x.name}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </aside>
+        </div>
       </section>
     </>
   );

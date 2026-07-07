@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Heart, Lock, Globe, Sparkles } from "lucide-react";
+import { ShieldCheck, Heart, Lock, Globe } from "lucide-react";
+import { SITE_NAME, SITE_URL, SITE_DESC, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Stockd",
@@ -8,10 +9,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
 };
 
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESC,
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: SUPPORT_EMAIL,
+    contactType: "customer service",
+  },
+};
+
 export default function AboutPage() {
   return (
     <article className="container-x prose prose-tight max-w-3xl py-16">
-      <span className="chip"><Sparkles className="h-3.5 w-3.5 text-brand" /> About</span>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <span className="eyebrow">About</span>
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">A digital marketplace people can actually trust.</h1>
       <p className="mt-4 text-lg text-zinc-700">
         Stockd is built on a simple idea: buying digital goods online should not feel like a gamble. For too long, the

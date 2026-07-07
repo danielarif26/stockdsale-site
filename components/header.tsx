@@ -55,6 +55,21 @@ export async function Header() {
           )}
         </div>
       </div>
+
+      {/* Mobile: scrollable primary nav — desktop nav is hidden below md */}
+      <nav aria-label="Primary mobile" className="border-t border-zinc-200/60 md:hidden">
+        <div className="container-x flex gap-1 overflow-x-auto py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="shrink-0 whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-zinc-700 transition hover:bg-zinc-100"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 }

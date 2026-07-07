@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Star, ShieldCheck, Zap, Lock, Check } from "lucide-react";
+import { ShieldCheck, Zap, Lock, Check } from "lucide-react";
 import { getProductBySlug } from "@/lib/products-source";
 import { products as sampleProducts } from "@/data/products";
 import { getCategory } from "@/data/categories";
@@ -9,7 +9,7 @@ import { ProductCard } from "@/components/product-card";
 import { BuyButton } from "@/components/buy-button";
 import { getCurrentUser } from "@/lib/session";
 import { formatPrice, pct } from "@/lib/utils";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 type Props = { params: { slug: string } };
 
@@ -47,6 +47,7 @@ export default async function ProductPage({ params }: Props) {
     name: p.title,
     description: p.description,
     sku: p.slug,
+    category: cat?.name,
     brand: { "@type": "Brand", name: p.seller.name },
     offers: {
       "@type": "Offer",
@@ -56,16 +57,8 @@ export default async function ProductPage({ params }: Props) {
       availability: "https://schema.org/InStock",
       priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
     },
-    aggregateRating:
-      p.ratingCount > 0
-        ? {
-            "@type": "AggregateRating",
-            ratingValue: p.rating,
-            reviewCount: p.ratingCount,
-            bestRating: 5,
-            worstRating: 1,
-          }
-        : undefined,
+    // No aggregateRating: only re-add once a real reviews table exists with
+    // verified-purchase reviews (see SEO_IMPLEMENTATION_PLAN.md, step 10).
   };
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -109,10 +102,10 @@ export default async function ProductPage({ params }: Props) {
 
       <section className="container-x py-8">
         <div className="grid gap-10 md:grid-cols-2">
-          <div className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br text-9xl ${p.bg}`} aria-hidden>
-            <span>{p.emoji}</span>
+          <div className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-zinc-200/60 bg-gradient-to-br text-9xl ${p.bg}`} aria-hidden>
+            <span className="drop-shadow-[0_8px_24px_rgba(0,0,0,0.10)]">{p.emoji}</span>
             {off > 0 && (
-              <span className="absolute left-4 top-4 rounded-full bg-zinc-950 px-3 py-1 text-sm font-semibold text-white">
+              <span className="ticket absolute left-4 top-4 rounded-full bg-ink px-3 py-1 text-sm font-medium text-white">
                 -{off}% off
               </span>
             )}
@@ -120,24 +113,13 @@ export default async function ProductPage({ params }: Props) {
 
           <div>
             <p className="text-sm font-medium text-zinc-500">
-              {cat?.name} · by{" "}
-              <Link className="text-zinc-900 hover:text-brand-dark" href={`/s/${p.seller.handle}/`}>
-                {p.seller.name}
-              </Link>
+              {cat?.name} · by <span className="text-zinc-900">{p.seller.name}</span>
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{p.title}</h1>
             <p className="mt-3 text-zinc-600">{p.subtitle}</p>
 
-            <div className="mt-4 flex items-center gap-2 text-sm">
-              <span className="flex items-center gap-1 font-semibold text-zinc-900">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                {p.rating.toFixed(1)}
-              </span>
-              <span className="text-zinc-500">({p.ratingCount} verified reviews)</span>
-            </div>
-
-            <div className="mt-6 flex items-baseline gap-3">
-              <span className="text-4xl font-bold">{formatPrice(p.priceCents)}</span>
+            <div className="ticket mt-6 flex items-baseline gap-3">
+              <span className="text-4xl font-medium">{formatPrice(p.priceCents)}</span>
               {p.compareAtCents && (
                 <span className="text-lg text-zinc-400 line-through">{formatPrice(p.compareAtCents)}</span>
               )}
@@ -186,6 +168,55 @@ export default async function ProductPage({ params }: Props) {
             <h2 className="text-2xl font-semibold tracking-tight">About this item</h2>
             <p className="mt-3 leading-relaxed text-zinc-700">{p.description}</p>
 
+            <h2 className="mt-10 text-2xl font-semibold tracking-tight">What you get</h2>
+            <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt className="font-semibold text-zinc-900">Who it&rsquo;s for</dt>
+                <dd className="mt-1 text-sm text-zinc-700">
+                  Buyers looking for {cat?.name?.toLowerCase() ?? "digital goods"}. See the feature
+                  list above for what&rsquo;s included.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-zinc-900">Delivery method</dt>
+                <dd className="mt-1 text-sm text-zinc-700">
+                  Digital download. Access opens on your order page once payment clears — nothing
+                  ships physically.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-zinc-900">Compatibility</dt>
+                <dd className="mt-1 text-sm text-zinc-700">
+                  Check the description and FAQ above for the specific software or versions this
+                  product requires before you buy.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-zinc-900">Licence</dt>
+                <dd className="mt-1 text-sm text-zinc-700">
+                  Use by the purchasing account. Redistribution or resale is not permitted unless the
+                  seller states otherwise. See the{" "}
+                  <Link href="/terms/" className="text-brand-dark hover:underline">Terms</Link>.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-zinc-900">Refunds</dt>
+                <dd className="mt-1 text-sm text-zinc-700">
+                  14-day refund window for a verified problem. See the{" "}
+                  <Link href="/refund-policy/" className="text-brand-dark hover:underline">refund policy</Link>.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-zinc-900">Support</dt>
+                <dd className="mt-1 text-sm text-zinc-700">
+                  Questions before buying?{" "}
+                  <Link href="/contact/" className="text-brand-dark hover:underline">Contact support</Link>{" "}
+                  or email{" "}
+                  <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-dark hover:underline">{SUPPORT_EMAIL}</a>.
+                </dd>
+              </div>
+            </dl>
+
             {p.faq.length > 0 && (
               <>
                 <h2 className="mt-10 text-2xl font-semibold tracking-tight">FAQ</h2>
@@ -205,9 +236,15 @@ export default async function ProductPage({ params }: Props) {
             <div className="card p-5">
               <h3 className="text-sm font-semibold text-zinc-900">About the seller</h3>
               <p className="mt-2 text-sm text-zinc-700">{p.seller.name}</p>
-              <Link href={`/s/${p.seller.handle}/`} className="mt-3 inline-block text-sm font-semibold text-brand-dark hover:underline">
-                Visit storefront →
-              </Link>
+              <p className="mt-3 text-xs text-zinc-500">
+                Seller storefronts are coming soon. Meanwhile, browse more in{" "}
+                {cat ? (
+                  <Link href={`/c/${cat.slug}/`} className="font-semibold text-brand-dark hover:underline">{cat.name}</Link>
+                ) : (
+                  <Link href="/browse/" className="font-semibold text-brand-dark hover:underline">the marketplace</Link>
+                )}
+                .
+              </p>
             </div>
             <div className="card p-5">
               <h3 className="text-sm font-semibold text-zinc-900">Stockd buyer protection</h3>

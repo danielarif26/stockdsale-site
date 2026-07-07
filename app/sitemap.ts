@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/data/products";
+import { products as sampleProducts } from "@/data/products";
 import { categories } from "@/data/categories";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const STATIC: { path: string; priority: number }[] = [
     { path: "/", priority: 1.0 },
@@ -18,6 +18,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/dmca/", priority: 0.3 },
   ];
 
+  // Union of live DB products and sample seed products — both resolve on /p/[slug]/.
+  // Dynamic import: the db client throws on import when DATABASE_URL is absent
+  // (e.g. env-less builds), and sample slugs still cover every renderable page.
+  const slugs = new Set<string>(sampleProducts.map((p) => p.slug));
+  try {
+    const { listProductSlugs } = await import("@/lib/products-source");
+    for (const slug of await listProductSlugs()) slugs.add(slug);
+  } catch {
+    // DB unavailable — fall back to sample slugs only.
+  }
+
   return [
     ...STATIC.map((s) => ({
       url: `${SITE_URL}${s.path}`,
@@ -31,8 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
-    ...products.map((p) => ({
-      url: `${SITE_URL}/p/${p.slug}/`,
+    ...Array.from(slugs).map((slug) => ({
+      url: `${SITE_URL}/p/${slug}/`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,

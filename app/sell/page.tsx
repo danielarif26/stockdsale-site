@@ -21,7 +21,7 @@ const PERKS = [
 export default function SellPage() {
   return (
     <>
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-zinc-200 bg-paper">
         <div className="container-x py-16">
           <span className="chip">
             <Sparkles className="h-3.5 w-3.5 text-brand" /> Founding sellers — first 100 get free Pro for 12 months
@@ -52,9 +52,10 @@ export default function SellPage() {
         </ul>
       </section>
 
-      <section id="fees" className="border-y border-zinc-200 bg-zinc-50">
+      <section id="fees" className="border-y border-zinc-200 bg-paper">
         <div className="container-x py-16">
-          <h2 className="text-3xl font-bold tracking-tight">Fees, plain English.</h2>
+          <p className="eyebrow">Pricing</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">Fees, plain English.</h2>
           <p className="mt-2 max-w-2xl text-zinc-600">
             What you pay. What you don&rsquo;t. Nothing hidden.
           </p>

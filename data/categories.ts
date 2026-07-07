@@ -24,7 +24,7 @@ export const categories: Category[] = [
     description: "Dashboards, second brains, OS templates, CRMs — all Notion-native.",
     metaTitle: "Notion Templates",
     metaDesc:
-      "Best Notion templates for founders, students, and teams. Verified-purchase reviews. Stockd marketplace.",
+      "Notion templates for founders, students, and teams — dashboards, second brains, CRMs. Instant download, free buyer protection on Stockd.",
   },
   {
     slug: "design-kits",

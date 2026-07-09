@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { products as sampleProducts } from "@/data/products";
 import { categories } from "@/data/categories";
+import { blogPosts } from "@/data/blog-posts";
 import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const STATIC: { path: string; priority: number }[] = [
     { path: "/", priority: 1.0 },
     { path: "/browse/", priority: 0.9 },
+    { path: "/blog/", priority: 0.7 },
     { path: "/sell/", priority: 0.9 },
     { path: "/waitlist/", priority: 0.8 },
     { path: "/about/", priority: 0.6 },
@@ -47,6 +49,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    ...blogPosts.map((p) => ({
+      url: `${SITE_URL}/blog/${p.slug}/`,
+      lastModified: new Date(p.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

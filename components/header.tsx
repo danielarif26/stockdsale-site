@@ -17,7 +17,7 @@ export async function Header() {
   try { user = await getCurrentUser(); } catch { user = null; }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/75 backdrop-blur-xl">
+    <header className="site-header sticky top-0 z-40 border-b border-zinc-200/70 bg-white/75 backdrop-blur-xl">
       <div className="container-x flex h-14 items-center justify-between gap-4 sm:h-16">
         <Link href="/" className="flex items-center gap-2 text-zinc-900" aria-label="Stockd home">
           <Logo />
@@ -32,7 +32,7 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/browse/" className="hidden items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 py-1.5 text-[13px] text-zinc-600 backdrop-blur transition hover:bg-zinc-50 sm:flex" aria-label="Search">
+          <Link href="/browse/" className="hd-search hidden items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 py-1.5 text-[13px] text-zinc-600 backdrop-blur transition hover:bg-zinc-50 sm:flex" aria-label="Search">
             <Search className="h-3.5 w-3.5" />
             <span>Search</span>
           </Link>

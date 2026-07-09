@@ -43,7 +43,7 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-ink text-zinc-400">
+    <footer className="site-footer mt-24 bg-ink text-zinc-400">
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-1">

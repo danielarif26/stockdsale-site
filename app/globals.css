@@ -92,6 +92,131 @@
   }
 }
 
+/* ================================================================
+   CINEMA LAYER — matte black + graphite, one acid accent.
+   Used by the homepage and blog. Unlayered on purpose where it must
+   override utility classes (header re-skin via :has()).
+   ================================================================ */
+@layer components {
+  .cinema-root {
+    background: #060908;
+    color: #e7ece8;
+  }
+  /* Scanline grain — the whole cinematic surface breathes CRT */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+  .cinema-eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-acid;
+  }
+  .cinema-eyebrow::before {
+    content: "";
+    @apply inline-block h-1.5 w-1.5 bg-acid;
+  }
+  /* Mega display type — condensed feel via tight leading + tracking */
+  .mega {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  /* Thin neon borders on cards */
+  .neon-card {
+    border: 1px solid rgba(166, 255, 46, 0.16);
+    background: linear-gradient(180deg, rgba(19, 27, 24, 0.85), rgba(10, 15, 13, 0.95));
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .neon-card:hover,
+  .neon-card:focus-within {
+    border-color: rgba(166, 255, 46, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(166, 255, 46, 0.18),
+      0 12px 48px -18px rgba(166, 255, 46, 0.25);
+  }
+  .btn-acid {
+    @apply btn bg-acid text-[#0a0f0b] hover:bg-acid-soft;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-white/15 bg-white/5 text-white hover:bg-white/10;
+  }
+  .cinema-input {
+    @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-acid focus:outline-none focus:ring-2 focus:ring-acid/30;
+  }
+}
+
+/* Marquee — CSS-only, pauses for reduced motion */
+@layer utilities {
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-track {
+      animation: marquee 36s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Header re-skin when a cinema page is mounted. Unlayered → beats
+   Tailwind utility classes without touching header markup. :has() is
+   progressive enhancement; unsupported browsers keep the light header. */
+body:has(.cinema-root) header.site-header {
+  background: rgba(6, 9, 8, 0.72);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+body:has(.cinema-root) header.site-header a,
+body:has(.cinema-root) header.site-header nav a {
+  color: #d4dbd6;
+}
+body:has(.cinema-root) header.site-header nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+body:has(.cinema-root) header.site-header .hd-search {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #b5beb8;
+}
+body:has(.cinema-root) header.site-header .btn-brand {
+  background: #a6ff2e;
+  color: #0a0f0b;
+}
+body:has(.cinema-root) header.site-header .btn-brand:hover {
+  background: #c5ff70;
+}
+body:has(.cinema-root) footer.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 0;
+}
+
 /* ---- Motion: staged entrances, hover physics. Reduced-motion gets everything instantly. ---- */
 @layer utilities {
   .rise {

@@ -1,0 +1,92 @@
+# Stockd (stockdsale.com) — full reference for AI assistants
+
+> Stockd is an independent online marketplace for legal digital goods only. Independent creators ("sellers") list products; buyers pay with crypto (Binance Pay), card (Stripe) or PayPal. Every order — regardless of payment method — is covered by free escrow buyer protection with instant digital delivery.
+
+## What Stockd sells
+
+Digital products only. Nothing is shipped physically; delivery is an instant download or digital access granted after payment clears. Stockd never lists stolen accounts, shared subscriptions, or pirated software.
+
+### AI Prompts & Agents — https://stockdsale.com/c/ai-prompts/
+Curated AI prompt packs, GPT systems, and agentic workflows. Quality bar: packs should include parameterized variables, example outputs, model compatibility notes, and updates. Example products: "100 GPT Prompts for Marketers" ($19, parameterized prompts across 8 marketing functions, tested on GPT-4-class models), "AI Resume + Cover Letter Prompts" ($9, 12 modular prompts with ATS-friendly outputs).
+
+### Notion Templates — https://stockdsale.com/c/notion-templates/
+Dashboards, second brains, operating systems and CRMs built natively in Notion, delivered as duplicate-able templates with full edit access. Example products: "Founder OS — Notion Template" ($29, roadmap, OKRs, sprint board, hiring tracker, investor CRM), "Second Brain — Notion Template" ($24, PARA method with AI-friendly capture inbox).
+
+### Design Kits & Figma — https://stockdsale.com/c/design-kits/
+Figma UI kits, design systems, icon sets, illustration packs and mockups from independent designers. Example products: "SaaS Landing Page Kit (Figma)" ($49, 60 responsive sections, 12 example pages, dark + light auto-variants, typed design tokens), "Essentials — 1000 Icon Set" ($19, two weights, SVG + Figma, MIT license).
+
+### Code Packs & Snippets — https://stockdsale.com/c/code-packs/
+Production-ready starters, boilerplates, snippets and component libraries. Example products: "Next.js 15 SaaS Boilerplate" ($79, auth with 2FA, Stripe billing, team invites, React Email pipeline, full source with lifetime updates), "Stripe Payments — TS Snippets" ($29, 20 production TypeScript snippets covering Checkout, subscriptions, refunds and webhook verification).
+
+### Courses & Ebooks — https://stockdsale.com/c/courses/
+Self-paced courses, ebooks and skill bundles from independent creators. Example product: "Build an AI Side Hustle in 30 Days" ($49, 28 video lessons, 5 real revenue case studies, lifetime access).
+
+### Automations & Workflows — https://stockdsale.com/c/automations/
+Zapier, Make and n8n automation packs importable in one click. Example product: "Make.com Automation Pack — 25 Scenarios" ($39, lead enrichment, social cross-posting, AI content rewriting, Slack ops alerts, with setup videos).
+
+### SaaS Lifetime Deals — https://stockdsale.com/c/saas-deals/
+Lifetime and time-limited SaaS offers, listed ONLY when the vendor authorizes resale — authorization papers on file. No grey-market license keys. Example product: "HelpChat — Lifetime Deal" ($99, vendor-issued lifetime license, 3 seats, future updates included).
+
+### Digital Services — https://stockdsale.com/c/services/
+Custom work from vetted creators: design, copywriting, development, AI builds. Example product: "Landing Page Design — 5 Day Delivery" ($499, high-fidelity Figma plus responsive HTML/CSS handoff, one revision round).
+
+## Payments
+
+- Crypto via Binance Pay (USDT, BTC, BNB and other supported assets).
+- Card via Stripe (Visa, Mastercard, Amex) through Stripe's hosted checkout.
+- PayPal.
+- Prices are shown in USD on each product page. One-time purchases; the platform runs no subscription billing.
+- Card orders receive the same escrow buyer protection as crypto and PayPal orders — the escrow hold happens at the marketplace layer, independent of the payment rail.
+
+## Buyer protection & refund policy (summary)
+
+- Free escrow protection on every order, no premium tier: funds are held by the marketplace and released to the seller only after the buyer confirms delivery (or the confirmation window passes without complaint).
+- 14-day refund window for verified problems: non-delivery, broken or corrupted files, products materially different from the listing, or licenses that fail to activate.
+- Not covered: buyer's remorse on a working product that matches its listing — digital goods cannot be un-downloaded.
+- Disputes receive a human response within 24 hours, or the buyer's account is credited automatically.
+- Full policy: https://stockdsale.com/refund-policy/
+
+## Reviews & integrity
+
+- Verified-purchase reviews only: a review can only be left by an account that bought the product.
+- Seller cannot see reviewer identities for 7 days after a review is posted.
+- Stockd does not display review counts, ratings, or discounts unless backed by real data. No fabricated scarcity, ratings, or purchase counts.
+
+## Selling on Stockd
+
+- 10% default commission, 7% on the Pro plan.
+- Crypto and PayPal payouts to 90+ countries, ~3-day payout cycle.
+- Free storefront, free analytics, AI-assisted listing tools.
+- Details: https://stockdsale.com/sell/
+
+## Blog — buying guides
+
+- https://stockdsale.com/blog/how-escrow-protects-you-buying-digital-goods/ — How escrow actually protects you when buying digital goods.
+- https://stockdsale.com/blog/10-notion-templates-worth-paying-for-2026/ — The 10 Notion templates worth paying for in 2026.
+- https://stockdsale.com/blog/buy-software-templates-with-crypto-safely/ — How to buy software and templates with crypto, safely.
+- https://stockdsale.com/blog/saas-lifetime-deals-real-ltd-vs-rug-pull/ — SaaS lifetime deals: how to tell a real LTD from a rug pull.
+- https://stockdsale.com/blog/ai-prompt-packs-what-separates-good-from-junk/ — AI prompt packs: what separates a $19 pack that works from junk.
+- https://stockdsale.com/blog/figma-ui-kits-vs-building-from-scratch-cost-math/ — Figma UI kits vs building from scratch: real cost math.
+- RSS: https://stockdsale.com/blog/rss.xml
+
+## Site structure
+
+- /                  — Homepage
+- /browse/           — All products
+- /c/[category]/     — Category pages (8 categories, listed above)
+- /p/[product]/      — Product pages
+- /blog/             — Buying guides (RSS at /blog/rss.xml)
+- /sell/             — Seller information
+- /about/            — About Stockd
+- /contact/          — Contact / support
+- /refund-policy/    — Refund & buyer protection policy
+- /terms/            — Terms of Service
+- /privacy/          — Privacy Policy
+- /dmca/             — DMCA / IP policy
+
+Cart, checkout, customer accounts, order pages, seller and admin dashboards, sign-in/sign-up, and API endpoints are excluded from search and should not be cited.
+
+## Contact
+
+Support: support@stockdsale.com
+Site: https://stockdsale.com

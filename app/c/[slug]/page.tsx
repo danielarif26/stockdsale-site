@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, getCategory } from "@/data/categories";
 import { getProductsByCategory } from "@/data/products";
+import { blogPosts } from "@/data/blog-posts";
 import { ProductCard } from "@/components/product-card";
 import { SITE_URL } from "@/lib/site";
 
@@ -111,6 +112,24 @@ export default function CategoryPage({ params }: Props) {
             </p>
           </div>
           <aside>
+            {(() => {
+              const related = blogPosts.filter((b) => b.category.href === `/c/${c.slug}/`);
+              if (related.length === 0) return null;
+              return (
+                <div className="mb-8">
+                  <h2 className="text-sm font-semibold text-zinc-900">From the blog</h2>
+                  <ul className="mt-3 space-y-2 text-sm">
+                    {related.map((b) => (
+                      <li key={b.slug}>
+                        <Link href={`/blog/${b.slug}/`} className="text-zinc-700 hover:text-brand-dark hover:underline">
+                          {b.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()}
             <h2 className="text-sm font-semibold text-zinc-900">Other categories</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {categories

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { preload } from "react-dom";
 import type { Metadata } from "next";
 import { categories } from "@/data/categories";
 import { getProduct } from "@/data/products";
@@ -37,16 +36,7 @@ const LOOPS = [
   { webm: "/cinema/loops/loop-delivery.webm", mp4: "/cinema/loops/loop-delivery.mp4" },
 ];
 
-const POSTER_SRCSET =
-  "/cinema/stocking-poster-640.webp 640w, /cinema/stocking-poster-960.webp 960w, /cinema/stocking-poster.webp 1280w";
-
 export default function HomePage() {
-  preload("/cinema/stocking-poster-640.webp", {
-    as: "image",
-    fetchPriority: "high",
-    imageSrcSet: POSTER_SRCSET,
-    imageSizes: "100vw",
-  });
   const featured = FEATURED_SLUGS.map((slug) => getProduct(slug)).filter(
     (p): p is NonNullable<typeof p> => Boolean(p),
   );
@@ -97,14 +87,14 @@ export default function HomePage() {
         <div className="sticky top-0 h-screen overflow-hidden">
           {/* Poster = LCP element. The canvas scrubs frames on top once loaded. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* Dark atmosphere layer — the story opens in near-total darkness;
+              the canvas paints the particles and shelves. Low-entropy encode
+              keeps the h1 as the LCP element. */}
           <img
-            src="/cinema/stocking-poster.webp"
-            srcSet={POSTER_SRCSET}
-            sizes="100vw"
-            alt="An infinite dark warehouse aisle of matte-black shelves stocking themselves with glowing neon-edged crates of digital goods"
-            width={1280}
-            height={720}
-            fetchPriority="high"
+            src="/cinema/stocking-poster-dark.webp"
+            alt="Near-total darkness inside the Stockd warehouse, moments before glowing crates assemble onto the shelves"
+            width={1120}
+            height={630}
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />

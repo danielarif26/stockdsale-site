@@ -10,3 +10,6 @@ out
 # local demo order store for Stripe test-mode fulfillment stub
 .stripe-demo-orders.json
 media-src/
+
+# claude-flow orchestration tooling state (machine-generated)
+.claude-flow/

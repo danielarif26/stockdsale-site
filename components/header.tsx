@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./logo";
-import { Search, ShoppingBag, LayoutDashboard } from "lucide-react";
-import { getCurrentUser } from "@/lib/session";
+import { Search } from "lucide-react";
+import { HeaderAuthControls } from "./header-auth-controls";
 
 const NAV = [
   { href: "/browse/", label: "Marketplace" },
@@ -12,10 +12,7 @@ const NAV = [
   { href: "/sell/", label: "Sell" },
 ];
 
-export async function Header() {
-  let user: Awaited<ReturnType<typeof getCurrentUser>> = null;
-  try { user = await getCurrentUser(); } catch { user = null; }
-
+export function Header() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-zinc-200/70 bg-white/75 backdrop-blur-xl">
       <div className="container-x flex h-14 items-center justify-between gap-4 sm:h-16">
@@ -37,22 +34,7 @@ export async function Header() {
             <span>Search</span>
           </Link>
 
-          {user ? (
-            <Link href="/dashboard/" className="btn-outline">
-              <LayoutDashboard className="h-4 w-4" />
-              Dashboard
-            </Link>
-          ) : (
-            <>
-              <Link href="/sign-in/" className="hidden text-[13px] font-medium text-zinc-700 hover:text-zinc-900 sm:inline">
-                Sign in
-              </Link>
-              <Link href="/sign-up/" className="btn-brand">
-                <ShoppingBag className="h-4 w-4" />
-                Get started
-              </Link>
-            </>
-          )}
+          <HeaderAuthControls />
         </div>
       </div>
 

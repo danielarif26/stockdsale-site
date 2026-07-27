@@ -19,15 +19,22 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProductBySlug(params.slug);
   if (!p) return { title: "Not found" };
+  const title = p.title;
+  const description = p.subtitle;
   return {
-    title: p.title,
-    description: p.subtitle,
+    title,
+    description,
     alternates: { canonical: `/p/${p.slug}/` },
     openGraph: {
-      title: p.title,
-      description: p.subtitle,
+      title,
+      description,
       url: `${SITE_URL}/p/${p.slug}/`,
       type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }

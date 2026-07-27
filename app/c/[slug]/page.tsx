@@ -18,11 +18,14 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const c = getCategory(params.slug);
   if (!c) return { title: "Not found" };
+  const title = c.metaTitle;
+  const description = c.metaDesc;
   return {
-    title: c.metaTitle,
-    description: c.metaDesc,
+    title,
+    description,
     alternates: { canonical: `/c/${c.slug}/` },
-    openGraph: { title: c.metaTitle, description: c.metaDesc, url: `${SITE_URL}/c/${c.slug}/` },
+    openGraph: { title, description, url: `${SITE_URL}/c/${c.slug}/` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

@@ -14,8 +14,6 @@ export type ListProduct = {
   category: string;
   priceCents: number;
   compareAtCents?: number;
-  rating: number;
-  ratingCount: number;
   seller: { name: string; handle: string };
   emoji: string;
   bg: string;
@@ -43,8 +41,6 @@ function fromRow(r: typeof productsTable.$inferSelect): DetailProduct {
     category: "ai-prompts", // TODO: join categories table once seeded
     priceCents: Number(r.priceCents),
     compareAtCents: r.compareAtCents ? Number(r.compareAtCents) : undefined,
-    rating: Number(r.ratingAvg),
-    ratingCount: r.ratingCount,
     seller: { name: "Stockd Verified", handle: "stockd" },
     emoji: FALLBACK_EMOJI,
     bg: FALLBACK_BG,

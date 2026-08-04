@@ -48,6 +48,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_TAGLINE },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   icons: { icon: "/favicon.ico" },
+  // Google Search Console ownership verification. Removing this un-verifies the
+  // property and cuts off Search Console data for stockdsale.com.
+  verification: { google: "Gt5KC3xZCbtCkGvUhsJx6gcUapepURFyyxcvCC23QM4" },
 };
 
 export const viewport: Viewport = {

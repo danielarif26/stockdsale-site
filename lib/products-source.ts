@@ -26,6 +26,12 @@ export type DetailProduct = ListProduct & {
   source: "db" | "sample";
 };
 
+export type LiveProductSitemapRow = {
+  slug: string;
+  publishedAt: Date | null;
+  updatedAt: Date;
+};
+
 function fromSample(p: SampleProduct): DetailProduct {
   return { ...p, source: "sample" };
 }
@@ -86,4 +92,19 @@ export async function listProductSlugs(): Promise<string[]> {
     if (rows.length > 0) return rows.map((r) => r.slug);
   } catch {}
   return sampleProducts.map((p) => p.slug);
+}
+
+/**
+ * Live DB products for sitemap generation. Errors intentionally propagate so
+ * app/sitemap.ts can fall back to committed manifest data without inventing a date.
+ */
+export async function listLiveProductSitemapRows(): Promise<LiveProductSitemapRow[]> {
+  return db
+    .select({
+      slug: productsTable.slug,
+      publishedAt: productsTable.publishedAt,
+      updatedAt: productsTable.updatedAt,
+    })
+    .from(productsTable)
+    .where(eq(productsTable.status, "live"));
 }

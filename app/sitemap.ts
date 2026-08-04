@@ -1,60 +1,65 @@
 import type { MetadataRoute } from "next";
-import { products as sampleProducts } from "@/data/products";
-import { categories } from "@/data/categories";
-import { blogPosts } from "@/data/blog-posts";
-import { SITE_URL } from "@/lib/site";
+import lastmodManifest from "@/scripts/seo/lastmod.json";
+
+const CANONICAL_ORIGIN = "https://stockdsale.com";
+
+// Defense in depth: these routes are excluded even if a future manifest entry
+// is added accidentally. Six matching route files also declare robots index:false;
+// scripts/seo/lastmod.mjs discovers those files and checks the manifest against them.
+function isExplicitlyExcluded(pathname: string): boolean {
+  return (
+    pathname.startsWith("/api/") ||
+    pathname.startsWith("/dashboard/") ||
+    pathname.startsWith("/orders/") ||
+    pathname === "/order/delivered/" ||
+    pathname.startsWith("/sign-in/") ||
+    pathname.startsWith("/sign-up/") ||
+    /^\/p\/[^/]+\/checkout\/$/.test(pathname)
+  );
+}
+
+function sitemapEntry(pathname: string, lastModified?: string): MetadataRoute.Sitemap[number] {
+  return {
+    url: `${CANONICAL_ORIGIN}${pathname}`,
+    ...(lastModified ? { lastModified } : {}),
+  };
+}
+
+function dateOnly(value: Date | null | undefined): string | undefined {
+  if (!value) return undefined;
+  const iso = value.toISOString();
+  return /^\d{4}-\d{2}-\d{2}T/.test(iso) ? iso.slice(0, 10) : undefined;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const STATIC: { path: string; priority: number }[] = [
-    { path: "/", priority: 1.0 },
-    { path: "/browse/", priority: 0.9 },
-    { path: "/blog/", priority: 0.7 },
-    { path: "/sell/", priority: 0.9 },
-    { path: "/waitlist/", priority: 0.8 },
-    { path: "/about/", priority: 0.6 },
-    { path: "/contact/", priority: 0.6 },
-    { path: "/terms/", priority: 0.3 },
-    { path: "/privacy/", priority: 0.3 },
-    { path: "/refund-policy/", priority: 0.4 },
-    { path: "/dmca/", priority: 0.3 },
-  ];
+  const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+  const manifestEntries = lastmodManifest.entries as Record<string, { hash: string; lastmod: string }>;
 
-  // Union of live DB products and sample seed products — both resolve on /p/[slug]/.
-  // Dynamic import: the db client throws on import when DATABASE_URL is absent
-  // (e.g. env-less builds), and sample slugs still cover every renderable page.
-  const slugs = new Set<string>(sampleProducts.map((p) => p.slug));
-  try {
-    const { listProductSlugs } = await import("@/lib/products-source");
-    for (const slug of await listProductSlugs()) slugs.add(slug);
-  } catch {
-    // DB unavailable — fall back to sample slugs only.
+  // Static pages, categories, posts, and sample products come only from the
+  // committed content-hash manifest. This keeps URL discovery and dates coupled.
+  for (const [pathname, manifestEntry] of Object.entries(manifestEntries)) {
+    if (!isExplicitlyExcluded(pathname)) entries.set(pathname, sitemapEntry(pathname, manifestEntry.lastmod));
   }
 
-  return [
-    ...STATIC.map((s) => ({
-      url: `${SITE_URL}${s.path}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: s.priority,
-    })),
-    ...categories.map((c) => ({
-      url: `${SITE_URL}/c/${c.slug}/`,
-      lastModified: now,
-      changeFrequency: "daily" as const,
-      priority: 0.8,
-    })),
-    ...Array.from(slugs).map((slug) => ({
-      url: `${SITE_URL}/p/${slug}/`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
-    ...blogPosts.map((p) => ({
-      url: `${SITE_URL}/blog/${p.slug}/`,
-      lastModified: new Date(p.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-  ];
+  try {
+    const { listLiveProductSitemapRows } = await import("@/lib/products-source");
+    for (const product of await listLiveProductSitemapRows()) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug)) continue;
+      const pathname = `/p/${product.slug}/`;
+      if (isExplicitlyExcluded(pathname)) continue;
+
+      // A live DB row wins over a same-slug sample record. If both DB dates are
+      // unavailable, retain the manifest date only when that sample path exists.
+      const lastModified =
+        dateOnly(product.publishedAt) ?? dateOnly(product.updatedAt) ?? manifestEntries[pathname]?.lastmod;
+      entries.set(pathname, sitemapEntry(pathname, lastModified));
+    }
+  } catch {
+    // Edge/build without DB access: committed manifest remains authoritative.
+    // Never substitute request/build time for an unknown content date.
+  }
+
+  return [...entries.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([, entry]) => entry);
 }

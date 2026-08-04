@@ -1,0 +1,153 @@
+{
+  "hashVersion": 1,
+  "entries": {
+    "/": {
+      "hash": "d0c0d9a7130de5eb",
+      "lastmod": "2026-07-10"
+    },
+    "/about/": {
+      "hash": "1b68fcf827f1ee05",
+      "lastmod": "2026-07-07"
+    },
+    "/blog/": {
+      "hash": "9f1444bc4be01c23",
+      "lastmod": "2026-07-10"
+    },
+    "/blog/10-notion-templates-worth-paying-for-2026/": {
+      "hash": "72d477b46e94a203",
+      "lastmod": "2026-07-08"
+    },
+    "/blog/ai-prompt-packs-what-separates-good-from-junk/": {
+      "hash": "8c609eb83a1e4c97",
+      "lastmod": "2026-07-05"
+    },
+    "/blog/buy-software-templates-with-crypto-safely/": {
+      "hash": "6c43f83b1593c963",
+      "lastmod": "2026-07-07"
+    },
+    "/blog/figma-ui-kits-vs-building-from-scratch-cost-math/": {
+      "hash": "719486454d90415d",
+      "lastmod": "2026-07-04"
+    },
+    "/blog/how-escrow-protects-you-buying-digital-goods/": {
+      "hash": "009b179f4cf47a0b",
+      "lastmod": "2026-07-09"
+    },
+    "/blog/saas-lifetime-deals-real-ltd-vs-rug-pull/": {
+      "hash": "22b3840f356e7af1",
+      "lastmod": "2026-07-06"
+    },
+    "/browse/": {
+      "hash": "1faa09af79f2a854",
+      "lastmod": "2026-07-07"
+    },
+    "/c/ai-prompts/": {
+      "hash": "044dac616a8ecc40",
+      "lastmod": "2026-07-07"
+    },
+    "/c/automations/": {
+      "hash": "e0fd3574a1e73ad7",
+      "lastmod": "2026-07-07"
+    },
+    "/c/code-packs/": {
+      "hash": "66ae0c941dcf7798",
+      "lastmod": "2026-07-07"
+    },
+    "/c/courses/": {
+      "hash": "037d0ee02428d166",
+      "lastmod": "2026-07-07"
+    },
+    "/c/design-kits/": {
+      "hash": "ab309ee597621e93",
+      "lastmod": "2026-07-07"
+    },
+    "/c/notion-templates/": {
+      "hash": "3992183ca8b5de32",
+      "lastmod": "2026-07-07"
+    },
+    "/c/saas-deals/": {
+      "hash": "dd02e4eecb8fcb95",
+      "lastmod": "2026-07-07"
+    },
+    "/c/services/": {
+      "hash": "972d7eacff0e3607",
+      "lastmod": "2026-07-07"
+    },
+    "/contact/": {
+      "hash": "c3c9d74e581d731a",
+      "lastmod": "2026-05-14"
+    },
+    "/dmca/": {
+      "hash": "dc6ef3e0797ea95c",
+      "lastmod": "2026-05-14"
+    },
+    "/p/ai-resume-prompt-bundle/": {
+      "hash": "60044fd9fa086afe",
+      "lastmod": "2026-07-27"
+    },
+    "/p/ai-side-hustle-course/": {
+      "hash": "c0403c88b6c5b7d9",
+      "lastmod": "2026-07-27"
+    },
+    "/p/founder-os-notion/": {
+      "hash": "319d9c0cdf715b15",
+      "lastmod": "2026-07-27"
+    },
+    "/p/icon-set-essentials-1000/": {
+      "hash": "ebbff4bf82b0bb90",
+      "lastmod": "2026-07-27"
+    },
+    "/p/make-automation-pack/": {
+      "hash": "65a375631c2be71d",
+      "lastmod": "2026-07-27"
+    },
+    "/p/next15-saas-boilerplate/": {
+      "hash": "a59577fee6110490",
+      "lastmod": "2026-07-27"
+    },
+    "/p/prompt-pack-gpt-marketers/": {
+      "hash": "5de59038e7a8cc42",
+      "lastmod": "2026-07-27"
+    },
+    "/p/saas-figma-kit/": {
+      "hash": "cd90878dd27dda1c",
+      "lastmod": "2026-07-27"
+    },
+    "/p/saas-lifetime-helpchat/": {
+      "hash": "c2a04f9f775bfdbe",
+      "lastmod": "2026-07-27"
+    },
+    "/p/second-brain-notion/": {
+      "hash": "e8796437ffebcd71",
+      "lastmod": "2026-07-27"
+    },
+    "/p/service-landing-page-design/": {
+      "hash": "ba0ce4e043065680",
+      "lastmod": "2026-07-27"
+    },
+    "/p/stripe-payments-snippets/": {
+      "hash": "6098242323a19f72",
+      "lastmod": "2026-07-27"
+    },
+    "/privacy/": {
+      "hash": "076b7a2a64293d12",
+      "lastmod": "2026-05-14"
+    },
+    "/refund-policy/": {
+      "hash": "555c38d2f364a50b",
+      "lastmod": "2026-05-14"
+    },
+    "/sell/": {
+      "hash": "4d688a63746398c0",
+      "lastmod": "2026-07-07"
+    },
+    "/terms/": {
+      "hash": "7cc4b0dca1644b4b",
+      "lastmod": "2026-05-14"
+    },
+    "/waitlist/": {
+      "hash": "1ef32dc48027979f",
+      "lastmod": "2026-05-14"
+    }
+  }
+}

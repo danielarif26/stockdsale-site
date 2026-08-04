@@ -21,6 +21,16 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.stockdsale.com" }],
+        destination: "https://stockdsale.com/:path*/",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

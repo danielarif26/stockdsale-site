@@ -1,3 +1,25 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Stockd banner" width="100%" />
+</p>
+
+<h3 align="center">A Next.js marketplace for independent creators selling digital goods</h3>
+
+<p align="center">
+  <a href="https://img.shields.io/github/languages/top/danielarif26/stockdsale-site?style=for-the-badge"><img src="https://img.shields.io/github/languages/top/danielarif26/stockdsale-site?style=for-the-badge" alt="Language"/></a>
+  <a href="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge" alt="PRs Welcome"/></a>
+  <a href="https://img.shields.io/github/last-commit/danielarif26/stockdsale-site?style=for-the-badge"><img src="https://img.shields.io/github/last-commit/danielarif26/stockdsale-site?style=for-the-badge" alt="Last Commit"/></a>
+</p>
+
+<p align="center">
+  <a href="#stack">Stack</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#required-env">Env</a> ·
+  <a href="#whats-intentionally-not-included">What's not included</a> ·
+  <a href="https://github.com/danielarif26/stockdsale-site/issues">Issues</a>
+</p>
+
+---
+
 # Stockd — stockdsale.com (v0.2)
 
 Dynamic Next.js marketplace. Auth, roles, dashboards, product approval workflow, persistent forms, email backend.
@@ -109,3 +131,9 @@ Read `AUDIT.md` section 5. Highlights: no payments, no file upload, no KYC, no r
 ## About
 
 This is the codebase behind [stockdsale.com](https://stockdsale.com) — Stockd, a marketplace where independent creators sell digital goods (AI prompts, Notion templates, design kits, code packs) with buyer protection built in. I'm S M Arifuzzaman; more of what I build lives at [smarifuzzaman.online](https://smarifuzzaman.online).
+
+---
+
+If this was useful, say hi on [X](https://x.com/shuvro_jaman) or
+[Instagram](https://www.instagram.com/shuvroz) — and the build logs for projects like this one
+land on the [SecretAIHub YouTube channel](https://www.youtube.com/@secretaihub).

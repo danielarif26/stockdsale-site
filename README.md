@@ -105,3 +105,7 @@ Read `DEPLOY.md` — Vercel + Neon recommended.
 ## What's intentionally NOT included
 
 Read `AUDIT.md` section 5. Highlights: no payments, no file upload, no KYC, no real disputes UI, no checkout. Schema and routes are scaffolded for these — wire them up before public launch.
+
+## About
+
+This is the codebase behind [stockdsale.com](https://stockdsale.com) — Stockd, a marketplace where independent creators sell digital goods (AI prompts, Notion templates, design kits, code packs) with buyer protection built in. I'm S M Arifuzzaman; more of what I build lives at [smarifuzzaman.online](https://smarifuzzaman.online).

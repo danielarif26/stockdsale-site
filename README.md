@@ -1,5 +1,6 @@
 <p align="center">
   <img src="assets/banner.svg" alt="Stockd banner" width="100%" />
+  <img src="assets/hero.jpg" alt="floating digital marketplace cards" width="100%">
 </p>
 
 <h3 align="center">A Next.js marketplace for independent creators selling digital goods</h3>

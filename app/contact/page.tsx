@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 import { Mail } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact Stockd",
+  title: "Contact Our Support Team",
   description: "Get in touch with Stockd. Support, partnerships, press, and sellers — we read everything.",
   alternates: { canonical: "/contact/" },
 };

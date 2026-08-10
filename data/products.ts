@@ -2,6 +2,7 @@ export type Product = {
   slug: string;
   title: string;
   subtitle: string;
+  metaDescription?: string;
   category: string;
   priceCents: number;
   compareAtCents?: number;
@@ -18,6 +19,8 @@ export const products: Product[] = [
     slug: "founder-os-notion",
     title: "Founder OS — Notion Template",
     subtitle: "An entire startup operating system in one Notion workspace.",
+    metaDescription:
+      "Run your startup from one Notion workspace with roadmaps, OKRs, sprint boards, hiring tools, an investor CRM, and a weekly review.",
     category: "notion-templates",
     priceCents: 2900,
     seller: { name: "Indie Tools Co.", handle: "indietools" },
@@ -41,6 +44,8 @@ export const products: Product[] = [
     slug: "prompt-pack-gpt-marketers",
     title: "100 GPT Prompts for Marketers",
     subtitle: "Battle-tested prompt pack for ads, SEO, and content workflows.",
+    metaDescription:
+      "Create ads, SEO briefs, emails, and content faster with 100 vetted prompts, reusable variables, before-and-after examples, and lifetime updates.",
     category: "ai-prompts",
     priceCents: 1900,
     seller: { name: "Promptsmith", handle: "promptsmith" },
@@ -63,6 +68,8 @@ export const products: Product[] = [
     slug: "saas-figma-kit",
     title: "SaaS Landing Page Kit (Figma)",
     subtitle: "60 sections, 12 full pages, dark + light variants.",
+    metaDescription:
+      "Design SaaS landing pages faster with 60 responsive Figma sections, 12 example pages, typed design tokens, and automatic dark and light variants.",
     category: "design-kits",
     priceCents: 4900,
     seller: { name: "Pixel Brigade", handle: "pixelbrigade" },
@@ -80,6 +87,8 @@ export const products: Product[] = [
     slug: "next15-saas-boilerplate",
     title: "Next.js 15 SaaS Boilerplate",
     subtitle: "Auth, billing, teams, and an email pipeline shipped.",
+    metaDescription:
+      "Launch a SaaS faster with a Next.js 15 and TypeScript boilerplate covering BetterAuth, 2FA, Stripe billing, teams, and React Email.",
     category: "code-packs",
     priceCents: 7900,
     seller: { name: "Shipfast Devs", handle: "shipfastdevs" },
@@ -97,6 +106,8 @@ export const products: Product[] = [
     slug: "ai-side-hustle-course",
     title: "Build an AI Side Hustle in 30 Days",
     subtitle: "Self-paced course, 28 lessons, real revenue case studies.",
+    metaDescription:
+      "Build an AI side project in 30 days with 28 self-paced video lessons, five real revenue case studies, exercises, and lifetime access.",
     category: "courses",
     priceCents: 4900,
     seller: { name: "Kavi Reddy", handle: "kavireddy" },
@@ -114,6 +125,8 @@ export const products: Product[] = [
     slug: "make-automation-pack",
     title: "Make.com Automation Pack — 25 Scenarios",
     subtitle: "Plug-and-play scenarios for sales, content, and ops.",
+    metaDescription:
+      "Automate sales, content, and operations with 25 importable Make.com scenarios, setup videos, and guides for common errors.",
     category: "automations",
     priceCents: 3900,
     seller: { name: "OpsCanvas", handle: "opscanvas" },
@@ -128,6 +141,8 @@ export const products: Product[] = [
     slug: "saas-lifetime-helpchat",
     title: "HelpChat — Lifetime Deal",
     subtitle: "All-in-one customer chat. Vendor-authorized resale.",
+    metaDescription:
+      "Manage customer conversations with HelpChat lifetime access for three seats, unlimited conversations, AI auto-replies, and vendor-authorized terms.",
     category: "saas-deals",
     priceCents: 9900,
     seller: { name: "Stockd Verified", handle: "stockd" },
@@ -145,6 +160,8 @@ export const products: Product[] = [
     slug: "service-landing-page-design",
     title: "Landing Page Design — 5 Day Delivery",
     subtitle: "Custom Figma + responsive HTML build by a vetted designer.",
+    metaDescription:
+      "Get a custom landing page with high-fidelity Figma design, responsive HTML and CSS, one revision round, and delivery in five business days.",
     category: "services",
     priceCents: 49900,
     seller: { name: "Studio Marqui", handle: "marqui" },
@@ -159,6 +176,8 @@ export const products: Product[] = [
     slug: "icon-set-essentials-1000",
     title: "Essentials — 1000 Icon Set",
     subtitle: "Two weights, SVG + Figma, MIT license.",
+    metaDescription:
+      "Design faster with 1,000 hand-crafted icons in line and duotone weights, supplied as clean SVG files and a Figma library under the MIT license.",
     category: "design-kits",
     priceCents: 1900,
     seller: { name: "Pixel Brigade", handle: "pixelbrigade" },
@@ -173,6 +192,8 @@ export const products: Product[] = [
     slug: "ai-resume-prompt-bundle",
     title: "AI Resume + Cover Letter Prompts",
     subtitle: "Tailor your resume to any job in 60 seconds.",
+    metaDescription:
+      "Tailor each application faster with 12 modular prompts for ATS-friendly resumes, cover letters, and interview prep across multiple industries.",
     category: "ai-prompts",
     priceCents: 900,
     seller: { name: "Career Forge", handle: "careerforge" },
@@ -187,6 +208,8 @@ export const products: Product[] = [
     slug: "second-brain-notion",
     title: "Second Brain — Notion Template",
     subtitle: "PARA-method second brain, optimized for AI capture.",
+    metaDescription:
+      "Organize projects and knowledge in a PARA-based Notion second brain with an AI-friendly capture inbox, weekly reviews, and cross-device sync.",
     category: "notion-templates",
     priceCents: 2400,
     seller: { name: "Indie Tools Co.", handle: "indietools" },
@@ -201,6 +224,8 @@ export const products: Product[] = [
     slug: "stripe-payments-snippets",
     title: "Stripe Payments — TS Snippets",
     subtitle: "20 production snippets for Checkout, subs, refunds, webhooks.",
+    metaDescription:
+      "Ship Stripe payments faster with 20 production-grade TypeScript snippets for Checkout, subscriptions, refunds, webhooks, idempotency, and retries.",
     category: "code-packs",
     priceCents: 2900,
     seller: { name: "Shipfast Devs", handle: "shipfastdevs" },

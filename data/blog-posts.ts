@@ -10,7 +10,9 @@ export type Block =
 export type BlogPost = {
   slug: string;
   title: string;
+  metaTitle?: string;
   description: string;
+  metaDescription?: string;
   date: string; // ISO
   category: { href: string; label: string };
   blocks: Block[];
@@ -20,6 +22,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-escrow-protects-you-buying-digital-goods",
     title: "How escrow actually protects you when buying digital goods",
+    metaTitle: "Digital Goods Escrow: How Buyer Protection Works",
     description:
       "Escrow holds your money with a neutral middleman until you confirm the product works. Here is exactly how it protects digital purchases, step by step.",
     date: "2026-07-09",
@@ -91,6 +94,8 @@ export const blogPosts: BlogPost[] = [
     title: "The 10 Notion templates worth paying for in 2026",
     description:
       "Most paid Notion templates are restyled to-do lists. These ten categories — from founder operating systems to PARA second brains — actually return their price in saved hours.",
+    metaDescription:
+      "Compare ten Notion template categories that can save setup time, from founder operating systems and client portals to PARA second brains.",
     date: "2026-07-08",
     category: { href: "/c/notion-templates/", label: "Notion Templates" },
     blocks: [
@@ -195,8 +200,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "saas-lifetime-deals-real-ltd-vs-rug-pull",
     title: "SaaS lifetime deals: how to tell a real LTD from a rug pull",
+    metaTitle: "SaaS Lifetime Deals: Real LTD or Rug Pull?",
     description:
       "A real lifetime deal is vendor-authorized, unit-economically sane, and survives the vendor's success. Here are the checks that separate genuine LTDs from future shutdown emails.",
+    metaDescription:
+      "Avoid SaaS lifetime-deal rug pulls by checking vendor authorization, unit economics, written lifetime terms, and a realistic payback period.",
     date: "2026-07-06",
     category: { href: "/c/saas-deals/", label: "SaaS Lifetime Deals" },
     blocks: [
@@ -253,6 +261,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ai-prompt-packs-what-separates-good-from-junk",
     title: "AI prompt packs: what separates a $19 pack that works from junk",
+    metaTitle: "AI Prompt Packs: How to Spot Quality",
     description:
       "A worthwhile prompt pack sells tested workflows with variables, examples, and maintenance — not 100 one-line ideas. Here is the anatomy of a pack that earns its price.",
     date: "2026-07-05",

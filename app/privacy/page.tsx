@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy Policy and Data Rights",
   description: `Stockd Privacy Policy — what we collect, why we collect it, and your rights.`,
   alternates: { canonical: "/privacy/" },
 };

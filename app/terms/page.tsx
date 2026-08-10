@@ -3,7 +3,7 @@ import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: `Stockd Terms of Service governing use of stockdsale.com.`,
+  description: `Understand your rights and responsibilities on Stockd, including rules for accounts, permitted listings, buyer protection, payments, and disputes.`,
   alternates: { canonical: "/terms/" },
 };
 

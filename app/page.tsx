@@ -14,7 +14,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Stockd — marketplace for digital goods with free buyer protection" },
   description:
-    "Buy AI prompts, Notion templates, design kits, code packs, and digital products from independent creators. Instant download, free buyer protection, crypto and PayPal checkout.",
+    "Browse AI prompts, Notion templates, design kits, code packs, and digital products from independent creators, with free buyer protection on every order.",
   alternates: { canonical: "/" },
 };
 

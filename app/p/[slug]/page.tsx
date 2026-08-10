@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProductBySlug(params.slug);
   if (!p) return { title: "Not found" };
   const title = p.title;
-  const description = p.subtitle;
+  const description =
+    (p as typeof p & { metaDescription?: string }).metaDescription ?? p.subtitle;
   return {
     title,
     description,

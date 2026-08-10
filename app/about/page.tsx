@@ -4,7 +4,7 @@ import { ShieldCheck, Heart, Lock, Globe } from "lucide-react";
 import { SITE_NAME, SITE_URL, SITE_DESC, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Stockd",
+  title: "About Our Digital Marketplace",
   description: "Stockd is the trusted marketplace for digital goods. We exist to make digital commerce safer, fairer, and creator-friendly.",
   alternates: { canonical: "/about/" },
 };

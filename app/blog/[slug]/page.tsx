@@ -13,14 +13,16 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const post = getBlogPost(params.slug);
   if (!post) return { title: "Not found" };
+  const title = post.metaTitle ?? post.title;
+  const description = post.metaDescription ?? post.description;
   return {
-    title: post.title,
-    description: post.description,
+    title,
+    description,
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       url: `${SITE_URL}/blog/${post.slug}/`,
       publishedTime: post.date,
     },

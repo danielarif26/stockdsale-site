@@ -38,6 +38,26 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+      <div className="mt-16 grid gap-8 md:grid-cols-3">
+        <div>
+          <h2 className="text-lg font-semibold">Order support</h2>
+          <p className="mt-2 text-sm text-zinc-600">
+            Trouble with a download, a file that will not open, or an order missing from your library? Include your order ID and the product name so we can dig in straight away. Every order is covered by free buyer protection.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-lg font-semibold">Sellers</h2>
+          <p className="mt-2 text-sm text-zinc-600">
+            Want to sell your templates, prompts, design kits, or code on Stockd? Tell us what you make and link a portfolio or existing store. We review every application and reply either way.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-lg font-semibold">Press &amp; partnerships</h2>
+          <p className="mt-2 text-sm text-zinc-600">
+            For interviews, integrations, or co-marketing, write to the address above with a short pitch. The clearer the ask, the faster the answer.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

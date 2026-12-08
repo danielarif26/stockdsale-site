@@ -170,4 +170,4 @@ npm run dev
 
 ## Production deploy
 
-Vercel + Neon is the path of least friction now (static export removed). See updated `DEPLOY.md`.
+Vercel + Neon was the path of least friction for this version (static export removed). See the archived [`DEPLOY.md`](../_archive/DEPLOY.md) for that historical guidance and the current [`BETA_LAUNCH_GUIDE.md`](../_shared/BETA_LAUNCH_GUIDE.md) for the later beta workflow.

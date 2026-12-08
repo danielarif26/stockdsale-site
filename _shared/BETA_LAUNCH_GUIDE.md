@@ -34,7 +34,7 @@ If you're on Windows: right-click → Extract All, then open the folder in your 
 
 Open the folder in VS Code (or any editor): `code .`
 
-Read `AUDIT_v0.5_security.md` and `CHANGES_v0.5.md` so you know what exists.
+Read [`AUDIT_v0.5_security.md`](../reports/AUDIT_v0.5_security.md) and [`CHANGES_v0.5.md`](../reports/CHANGES_v0.5.md) so you know what exists.
 
 ---
 
